@@ -1211,11 +1211,3 @@ For a production system, consider:
 | **Kafka adapter** | `/backend/src/main/java/com/order/management/infrastructure/adapter/kafka/` |
 
 ---
-
-## 📄 License
-
-This is a technical test project for educational purposes.
-
-## 👤 Author
-
-Created for Hackathon Technique - Développeur Fullstack Confirmé
