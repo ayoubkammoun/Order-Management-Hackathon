@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: order-management-service
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: order_management
+      auto-index-creation: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 10
+        batch.size: 16384
+    consumer:
+      group-id: order-management-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: orderEvent:com.order.management.infrastructure.adapter.kafka.event.OrderEvent
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    com.order.management: DEBUG
+    org.springframework.kafka: INFO
+    org.springframework.data.mongodb: DEBUG
+
+# Data Initialization Configuration
+# Set to true to automatically create sample orders on startup
+# Set to false in production environments
+app:
+  data:
+    init:
+      enabled: true

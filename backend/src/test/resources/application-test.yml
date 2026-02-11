@@ -1,0 +1,13 @@
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: order_management_test
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+logging:
+  level:
+    com.order.management: DEBUG
